@@ -1,0 +1,77 @@
+import re,sys
+S=sys.argv[1]; src=open('/home/user/crystal-bar/docs/brand/serce-bez-nytky-svg/K3-light.svg').read()
+vb=re.search(r'viewBox="([^"]+)"',src).group(1)
+inner=re.sub(r'<rect[^>]*/>','',src.split('>',1)[1].rsplit('</svg>',1)[0])
+LOGO=f'<svg viewBox="{vb}" class="logo">{inner}</svg>'
+INK,TER='#171412','#C2502F'
+FONT='<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">'
+W,H=50,30
+def front():
+    return f'''<div class="tag"><div class="hole"></div>
+<div class="fr">{LOGO}<div class="sub">гелева свічка ручної роботи</div></div></div>'''
+def back(mirror=True):
+    return f'''<div class="tag"><div class="hole {'r' if mirror else ''}"></div>
+<div class="bk {'r' if mirror else ''}">
+<div class="ln"><span>назва</span><i></i></div>
+<div class="ln"><span>вага</span><i></i><em>г</em></div>
+<div class="ln"><span>горить</span><i></i><em>год</em></div>
+<div class="ig"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="{TER}" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="{TER}" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="{TER}"/></svg>teplasvichka</div>
+</div></div>'''
+CSS=f'''@page{{margin:0}}*{{box-sizing:border-box}}body{{margin:0;font-family:Manrope,sans-serif;color:{INK}}}
+.tag{{width:{W}mm;height:{H}mm;position:relative;overflow:hidden;background:#fff}}
+.hole{{position:absolute;left:4.2mm;top:50%;width:4mm;height:4mm;margin-top:-2mm;border-radius:50%;border:.15mm solid #b9b2a8}}
+.hole.r{{left:auto;right:4.2mm}}
+.fr{{position:absolute;left:10.5mm;right:2.5mm;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center}}
+.logo{{width:35mm;height:auto;display:block}}
+.sub{{font-size:4.6pt;letter-spacing:.14em;text-transform:uppercase;margin-top:.6mm;color:#5d5650}}
+.bk{{position:absolute;left:4mm;right:11mm;top:3.4mm;bottom:2.6mm;display:flex;flex-direction:column;justify-content:space-between}}
+.bk.r{{left:4mm;right:11mm}}
+.ln{{display:flex;align-items:flex-end;font-size:6.2pt;gap:1.2mm;height:5mm}}
+.ln span{{width:9.5mm;letter-spacing:.06em;color:#5d5650}}
+.ln i{{flex:1;border-bottom:.2mm solid {INK};height:3.6mm}}
+.ln em{{font-style:normal;font-size:6pt;color:#5d5650}}
+.ig{{display:flex;align-items:center;gap:1mm;font-size:6.6pt;font-weight:600;letter-spacing:.02em;color:{TER}}}
+.ig svg{{width:3mm;height:3mm}}
+'''
+# 1) одна бірка для друкарні: 2 сторінки 54x34 з вильотом 2 мм
+B=2
+single=f'''<!doctype html><html><head><meta charset="utf-8">{FONT}<style>{CSS}
+@page{{size:{W+2*B}mm {H+2*B}mm}}.pg{{width:{W+2*B}mm;height:{H+2*B}mm;padding:{B}mm;background:#fff;page-break-after:always;position:relative}}
+.pg .tag{{overflow:visible}}</style></head><body>
+<div class="pg">{front()}</div><div class="pg">{back(True)}</div></body></html>'''
+open(S+'/single.html','w').write(single)
+# 2) аркуш А4 3x9, лицьова і зворот (дзеркально для двостороннього друку)
+cols,rows=3,9; gx,gy=6,0
+GW=cols*W+(cols-1)*gx; GH=rows*H+(rows-1)*gy; ox=(210-GW)/2; oy=(297-GH)/2
+def sheet(cell, mirror):
+    cells=''
+    for r in range(rows):
+        for c in range(cols):
+            cc=cols-1-c if mirror else c
+            x=ox+cc*(W+gx); y=oy+r*(H+gy)
+            cells+=f'<div style="position:absolute;left:{x}mm;top:{y}mm">{cell()}</div>'
+    marks=''
+    xs=sorted({ox+c*(W+gx) for c in range(cols)}|{ox+c*(W+gx)+W for c in range(cols)})
+    ys=[oy+r*H for r in range(rows+1)]
+    for x in xs:
+        marks+=f'<div class="vm" style="left:{x}mm;top:{oy-6}mm"></div><div class="vm" style="left:{x}mm;top:{oy+GH+1}mm"></div>'
+    for y in ys:
+        marks+=f'<div class="hm" style="top:{y}mm;left:{ox-6}mm"></div><div class="hm" style="top:{y}mm;left:{ox+GW+1}mm"></div>'
+    return f'<div class="a4">{cells}{marks}</div>'
+a4=f'''<!doctype html><html><head><meta charset="utf-8">{FONT}<style>{CSS}
+@page{{size:210mm 297mm}}.a4{{width:210mm;height:297mm;position:relative;page-break-after:always}}
+.vm{{position:absolute;width:0;height:5mm;border-left:.15mm solid #000}}.hm{{position:absolute;height:0;width:5mm;border-top:.15mm solid #000}}
+.a4 .tag{{outline:.1mm dashed #ddd}}
+.note{{position:absolute;left:{ox}mm;top:4mm;font-size:6.5pt;color:#888}}</style></head><body>
+{sheet(front,False).replace('<div class="a4">','<div class="a4"><div class="note">Лицьова сторона · А4 · масштаб 100% (без «підігнати») · 27 бірок 50×30 мм</div>',1)}
+{sheet(lambda: back(True),True).replace('<div class="a4">','<div class="a4"><div class="note">Зворот · друкувати на звороті аркуша, переворот по довгому краю</div>',1)}
+</body></html>'''
+open(S+'/a4.html','w').write(a4)
+# 3) превʼю
+prev=f'''<!doctype html><html><head><meta charset="utf-8">{FONT}<style>{CSS}
+body{{background:#E9E5DF;padding:30px;width:1000px}}.p{{display:flex;gap:40px;align-items:center}}
+.z{{transform:scale(1);}}.cap{{font:500 14px Manrope;color:#8b847b;margin:8px 0 22px}}
+.tag{{box-shadow:0 2px 10px rgba(0,0,0,.12);border-radius:1mm}}</style></head><body>
+<div class="p"><div>{front()}<div class="cap">лицьова</div></div><div>{back(True)}<div class="cap">зворот</div></div></div></body></html>'''
+open(S+'/prev.html','w').write(prev)
+print(ox,oy,GW,GH)
