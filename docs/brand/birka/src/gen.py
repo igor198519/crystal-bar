@@ -14,7 +14,7 @@ def back(mirror=True):
 <div class="bk {'r' if mirror else ''}">
 <div class="ln"><span>назва</span><i></i></div>
 <div class="ln"><span>вага</span><i></i><em>г</em></div>
-<div class="ln"><span>горить</span><i></i><em>год</em></div>
+<div class="ln"><span>горітиме</span><i></i><em>год</em></div>
 <div class="ig"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="{TER}" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="{TER}" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="{TER}"/></svg>teplasvichka</div>
 </div></div>'''
 CSS=f'''@page{{margin:0}}*{{box-sizing:border-box}}body{{margin:0;font-family:Manrope,sans-serif;color:{INK}}}
@@ -27,7 +27,7 @@ CSS=f'''@page{{margin:0}}*{{box-sizing:border-box}}body{{margin:0;font-family:Ma
 .bk{{position:absolute;left:4mm;right:11mm;top:3.4mm;bottom:2.6mm;display:flex;flex-direction:column;justify-content:space-between}}
 .bk.r{{left:4mm;right:11mm}}
 .ln{{display:flex;align-items:flex-end;font-size:6.2pt;gap:1.2mm;height:5mm}}
-.ln span{{width:9.5mm;letter-spacing:.06em;color:#5d5650}}
+.ln span{{width:11.5mm;letter-spacing:.06em;color:#5d5650}}
 .ln i{{flex:1;border-bottom:.2mm solid {INK};height:3.6mm}}
 .ln em{{font-style:normal;font-size:6pt;color:#5d5650}}
 .ig{{display:flex;align-items:center;gap:1mm;font-size:6.6pt;font-weight:600;letter-spacing:.02em;color:{TER}}}
@@ -75,3 +75,19 @@ body{{background:#E9E5DF;padding:30px;width:1000px}}.p{{display:flex;gap:40px;al
 <div class="p"><div>{front()}<div class="cap">лицьова</div></div><div>{back(True)}<div class="cap">зворот</div></div></div></body></html>'''
 open(S+'/prev.html','w').write(prev)
 print(ox,oy,GW,GH)
+# 4) файл для друкарні: обріз 50x30, виліт 2 мм, мітки різу, без кола-отвору
+M=5  # поле від краю сторінки до лінії обрізу (виліт 2 + мітки)
+PW,PH=W+2*M,H+2*M
+def crop():
+    m=''
+    for x in (M,M+W):
+        m+=f'<div class="v" style="left:{x}mm;top:0"></div><div class="v" style="left:{x}mm;top:{M+H+3}mm"></div>'
+    for y in (M,M+H):
+        m+=f'<div class="h" style="top:{y}mm;left:0"></div><div class="h" style="top:{y}mm;left:{M+W+3}mm"></div>'
+    return m
+pr=f'''<!doctype html><html><head><meta charset="utf-8">{FONT}<style>{CSS}
+@page{{size:{PW}mm {PH}mm}}.pg{{width:{PW}mm;height:{PH}mm;position:relative;page-break-after:always;background:#fff}}
+.pg .tag{{position:absolute;left:{M}mm;top:{M}mm;overflow:visible;background:transparent}}.hole{{display:none}}
+.v{{position:absolute;width:0;height:2mm;border-left:.1mm solid #000}}.h{{position:absolute;height:0;width:2mm;border-top:.1mm solid #000}}
+</style></head><body><div class="pg">{front()}{crop()}</div><div class="pg">{back(True)}{crop()}</div></body></html>'''
+open(S+'/print.html','w').write(pr)
