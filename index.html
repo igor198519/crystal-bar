@@ -48,6 +48,23 @@
 .menu dl{margin:0}
 .menu dt{font-family:var(--f-display);font-weight:300;font-size:16px;letter-spacing:.18em;text-transform:uppercase;margin-top:20px}
 .menu dd{margin:4px 0 0;color:var(--muted);font-size:15px}
+.cmenu{display:grid;gap:clamp(40px,6vw,72px)}
+.cgroup{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.cgroup:nth-child(even){grid-template-columns:1fr minmax(220px,340px)}
+.cgroup:nth-child(even) figure{order:2}
+.cgroup figure{margin:0;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line,#2a2a2e)}
+.cgroup img{width:100%;height:100%;object-fit:cover;display:block}
+.cnum{font-family:var(--f-display);font-weight:200;font-size:44px;line-height:1;color:var(--champagne)}
+.cgroup h3{font-family:var(--f-display);font-weight:400;font-size:clamp(18px,2vw,22px);letter-spacing:.24em;text-transform:uppercase;margin:14px 0 6px}
+.csub{font-family:var(--f-accent);font-style:italic;font-size:19px;color:var(--champagne);margin:0 0 10px}
+.cgroup ul{list-style:none;margin:0;padding:0}
+.cgroup li{padding:16px 0;border-top:1px solid rgba(236,233,226,.12);display:grid;gap:4px}
+.cgroup li b{font-family:var(--f-display);font-weight:400;font-size:16px;letter-spacing:.18em;text-transform:uppercase}
+.cgroup li em{font-family:var(--f-accent);font-size:17px;color:var(--champagne)}
+.cgroup li span{color:var(--muted);font-size:15px}
+.cgroup li .cz{font-size:13px;letter-spacing:.04em;opacity:.85}
+.cmenu-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+@media (max-width:760px){.cgroup,.cgroup:nth-child(even){grid-template-columns:1fr}.cgroup:nth-child(even) figure{order:0}.cgroup figure{aspect-ratio:16/10}}
 .menu-note{margin-top:40px;color:var(--muted);font-size:15px;max-width:44em}
 @media (max-width:860px){.menu{grid-template-columns:1fr}}
 
@@ -667,38 +684,81 @@ nav::-webkit-scrollbar{display:none}
   <section id="cocktail-menu" style="padding-top:0">
     <div class="wrap">
       <div class="head">
-        <h2 class="display">Коктейльна карта</h2>
-        <p>Приклад карти. Можна обрати готові коктейлі або попросити нас скласти карту під тематику вашої події.</p>
+        <h2 class="display">Коктейльне меню</h2>
+        <p>Готова карта Crystal Bar: 15 коктейлів у п'яти групах, від першого тосту до десерту. Можна обрати з неї або попросити скласти карту під вашу подію.</p>
       </div>
-      <div class="menu">
+      <div class="cmenu">
+      <article class="cgroup">
+        <figure><img src="img/menu/welcome.jpg" alt="Келих Aperol Spritz" loading="lazy" width="640" height="800"></figure>
         <div>
-          <h3>Класика</h3>
-          <dl>
-            <dt>Негроні</dt><dd>Джин, кампарі, червоний вермут, апельсин</dd>
-            <dt>Віскі сауер</dt><dd>Бурбон, лимон, цукровий сироп</dd>
-            <dt>Маргарита</dt><dd>Текіла, лайм, апельсиновий лікер, сіль</dd>
-            <dt>Еспресо мартіні</dt><dd>Горілка, кавовий лікер, свіжий еспресо</dd>
-          </dl>
+          <div class="cnum">01</div>
+          <h3>Welcome Cocktails</h3>
+          <p class="csub">Ігристі й легкі коктейлі для зустрічі гостей та першого тосту</p>
+          <ul>
+<li><b>Aperol Spritz</b><em>Цитрусовий · Гіркуватий · Ігристий</em><span>Aperol / Просекко / Содова / Апельсин</span><span class="cz">Варіант Passionfruit — з пюре маракуї</span></li>
+<li><b>Hugo Spritz</b><em>Квітковий · Легкий · Освіжаючий</em><span>Просекко / Кордіал з бузини / М&#x27;ята / Лайм</span></li>
+<li><b>Pornstar Martini</b><em>Тропічний · Солодкувато-кислий · З шотом просекко</em><span>Ванільна горілка / Маракуя / Лайм / Просекко</span><span class="cz">Є безалкогольна версія: Passion Fruit Spritz</span></li>
+          </ul>
         </div>
+      </article>
+      <article class="cgroup">
+        <figure><img src="img/menu/fizzy.jpg" alt="Освіжаючий газований коктейль" loading="lazy" width="640" height="800"></figure>
         <div>
-          <h3>Ігристі</h3>
-          <dl>
-            <dt>Апероль Шприц</dt><dd>Апероль, просекко, содова, апельсин</dd>
-            <dt>Френч 75</dt><dd>Джин, лимон, ігристе</dd>
-            <dt>Россіні</dt><dd>Просекко, полуничне пюре</dd>
-            <dt>Х'юго</dt><dd>Просекко, бузиновий сироп, м'ята, лайм</dd>
-          </dl>
+          <div class="cnum">02</div>
+          <h3>All-Day · Газовані</h3>
+          <p class="csub">Легкі й питкі лонг-дрінки, що супроводжують гостей увесь вечір</p>
+          <ul>
+<li><b>Mojito</b><em>М&#x27;ятний · Цитрусовий · Освіжаючий</em><span>Світлий ром / Лайм / М&#x27;ята / Тростинний цукор / Содова</span><span class="cz">Є безалкогольна версія; варіанти Raspberry, Strawberry, Elderflower</span></li>
+<li><b>Paloma</b><em>Соковитий · Грейпфрутовий · Солонуватий</em><span>Срібна текіла / Грейпфрут / Содова / Рожева сіль</span><span class="cz">Є безалкогольна версія з розмарином</span></li>
+<li><b>Gin &amp; Tonic</b><em>Трав&#x27;янистий · Хвойний · Сухий</em><span>Преміум-джин / Тонік / Огірок / Розмарин або ягоди</span><span class="cz">Варіанти Botanical і Pink</span></li>
+          </ul>
         </div>
+      </article>
+      <article class="cgroup">
+        <figure><img src="img/menu/still.jpg" alt="Сауер з пінкою" loading="lazy" width="640" height="800"></figure>
         <div>
-          <h3>Безалкогольні</h3>
-          <dl>
-            <dt>Вірджин мохіто</dt><dd>Лайм, м'ята, тростинний цукор, содова</dd>
-            <dt>Ягідний лимонад</dt><dd>Сезонні ягоди, лимон, содова</dd>
-            <dt>Імбирний тонік</dt><dd>Тонік, імбир, розмарин, грейпфрут</dd>
-          </dl>
+          <div class="cnum">03</div>
+          <h3>All-Day · Негазовані</h3>
+          <p class="csub">Збалансовані сауери з шовковистою пінкою та приємною кислинкою</p>
+          <ul>
+<li><b>Whiskey Sour</b><em>Оксамитовий · Збалансований · З пінкою</em><span>Бурбон / Лимон / Цукровий сироп / Angostura</span><span class="cz">Silk Edition</span></li>
+<li><b>Clover Club</b><em>Ягідний · Ніжний · З густою пінкою</em><span>Джин / Малиновий кордіал / Лайм</span></li>
+<li><b>Daiquiri</b><em>Тропічний · Соковитий · Яскравий</em><span>Світлий ром / Лайм / Полуниця або манго</span><span class="cz">Варіанти Strawberry і Mango</span></li>
+          </ul>
         </div>
+      </article>
+      <article class="cgroup">
+        <figure><img src="img/menu/evening.jpg" alt="Міцний коктейль з льодом" loading="lazy" width="640" height="800"></figure>
+        <div>
+          <div class="cnum">04</div>
+          <h3>Evening &amp; Strong</h3>
+          <p class="csub">Міцні класичні коктейлі для другої половини вечора</p>
+          <ul>
+<li><b>Negroni</b><em>Гіркуватий · Пряний · Міцний</em><span>Джин / Campari / Червоний вермут</span><span class="cz">Варіант Coffee Negroni</span></li>
+<li><b>Old Fashioned</b><em>Деревний · Карамельний · Насичений</em><span>Бурбон / Тростинний цукор / Angostura / Апельсинова цедра</span></li>
+<li><b>Penicillin</b><em>Димний · Імбирний · Зігріваючий</em><span>Купажований віскі / Торф&#x27;яний віскі / Імбир і мед / Лимон</span></li>
+<li><b>Mai Tai</b><em>Тропічний · Горіховий · Насичений</em><span>Темний і світлий ром / Cointreau / Мигдальний сироп / Лайм</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="cgroup">
+        <figure><img src="img/menu/after.jpg" alt="Десертний коктейль" loading="lazy" width="640" height="800"></figure>
+        <div>
+          <div class="cnum">05</div>
+          <h3>After Dinner</h3>
+          <p class="csub">Десертні коктейлі, що м&#x27;яко завершують вечір</p>
+          <ul>
+<li><b>Espresso Martini</b><em>Кавовий · Бадьорий · З пінкою</em><span>Горілка / Кавовий лікер / Еспресо / Ваніль</span></li>
+<li><b>Amaretto Sour</b><em>Мигдальний · Солодкувато-кислий · Шовковистий</em><span>Amaretto / Бурбон / Лимон</span><span class="cz">Є безалкогольна версія: Amaretto Sour Zero</span></li>
+          </ul>
+        </div>
+      </article>
       </div>
-      <p class="menu-note">Карту погоджуємо заздалегідь разом із кошторисом. Для подій з дітьми додаємо окрему безалкогольну карту.</p>
+      <p class="menu-note">Порада: для події на 50 гостей зазвичай обирають 5–6 позицій, по одній з кожної групи. Подачу й декор адаптуємо під концепцію вашої події. Для гостей, які не п'ють алкоголь, готуємо безалкогольні версії.</p>
+      <div class="cmenu-cta">
+        <a class="btn" href="menu/Crystal-Bar-Cocktail-Menu.pdf" download>Завантажити меню (PDF)</a>
+        <button class="btn solid" type="button" data-request="Коктейль-бар">Залишити заявку</button>
+      </div>
     </div>
   </section>
 
