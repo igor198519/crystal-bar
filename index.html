@@ -70,6 +70,8 @@
 
 .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .size{border:1px solid var(--line);padding:clamp(24px,3vw,36px);min-width:0}
+.sizes.two{grid-template-columns:repeat(2,1fr);max-width:860px}
+@media (max-width:860px){.sizes.two{grid-template-columns:1fr}}
 .size.main{border-color:var(--champagne)}
 .size .n{font-family:var(--f-display);font-weight:200;font-size:clamp(56px,7vw,88px);line-height:1;font-variant-numeric:tabular-nums}
 .size .n small{font-size:.24em;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-left:8px}
@@ -593,7 +595,7 @@ nav::-webkit-scrollbar{display:none}
           <div class="label">Послуга</div>
           <h3>Гірка з шампанського</h3>
           <p>Піраміда з келихів, у яку ігристе наливають згори на очах у гостей.</p>
-          <span class="go">Від 9 900 грн · Детальніше →</span>
+          <span class="go">Від 11 000 грн · Детальніше →</span>
         </a>
       </div>
     </div>
@@ -865,8 +867,8 @@ nav::-webkit-scrollbar{display:none}
     </div>
     <div class="facts">
       <div><b>Кришталь</b><span>Ті самі гранені купе, що й у просекко-зоні</span></div>
-      <div><b>Розмір</b><span>Від 30 до 91 келиха</span></div>
-      <div><b>Від 9 900 грн</b><span>Гірка на 30 келихів з ігристим</span></div>
+      <div><b>Розмір</b><span>56 або 84 келихи</span></div>
+      <div><b>Від 11 000 грн</b><span>Гірка на 56 келихів, ігристе окремо</span></div>
       <div><b>Поєднання</b><span>Можна разом із просекко-зоною</span></div>
     </div>
   </div>
@@ -874,34 +876,25 @@ nav::-webkit-scrollbar{display:none}
     <div class="wrap">
       <div class="head">
         <h2 class="display">Розміри гірки</h2>
-        <p>Розмір підбираємо під кількість гостей, які отримають келих з гірки. Ціни орієнтовні, з ігристим, барменом і монтажем у Львові.</p>
+        <p>Розмір підбираємо під кількість гостей, які отримають келих з гірки. У ціну входять келихи, монтаж гірки і бармен у Львові. Ігристе в ціну не входить.</p>
       </div>
-      <div class="sizes">
-        <div class="size">
-          <div class="n">4<small>яруси</small></div>
-          <div class="from"><small>від</small>9 900 грн</div>
-          <ul>
-            <li><span>Келихів</span><b>30</b></li>
-            <li><span>Ігристого</span><b>~6–7 пляшок</b></li>
-            <li><span>Гостей</span><b>до 30</b></li>
-          </ul>
-        </div>
+      <div class="sizes two">
         <div class="size main">
-          <div class="n">5<small>ярусів</small></div>
-          <div class="from"><small>від</small>14 900 грн</div>
+          <div class="n">6<small>ярусів</small></div>
+          <div class="from">11 000 грн</div>
           <ul>
-            <li><span>Келихів</span><b>55</b></li>
-            <li><span>Ігристого</span><b>~11–12 пляшок</b></li>
-            <li><span>Гостей</span><b>30–60</b></li>
+            <li><span>Келихів</span><b>56</b></li>
+            <li><span>Ігристого потрібно</span><b>~12 пляшок</b></li>
+            <li><span>Гостей</span><b>до 56</b></li>
           </ul>
         </div>
         <div class="size">
-          <div class="n">6<small>ярусів</small></div>
-          <div class="from"><small>від</small>21 900 грн</div>
+          <div class="n">7<small>ярусів</small></div>
+          <div class="from">12 500 грн</div>
           <ul>
-            <li><span>Келихів</span><b>91</b></li>
-            <li><span>Ігристого</span><b>~18–20 пляшок</b></li>
-            <li><span>Гостей</span><b>60–100</b></li>
+            <li><span>Келихів</span><b>84</b></li>
+            <li><span>Ігристого потрібно</span><b>~17 пляшок</b></li>
+            <li><span>Гостей</span><b>56–84</b></li>
           </ul>
         </div>
       </div>
